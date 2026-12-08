@@ -1,0 +1,6 @@
+{
+  "name": "NoorFX — Market Analysis & Entry Intelligence",
+  "description": "Real-time synthetic and forex market analysis workspace featuring Over/Under digit histograms, reversal oscillators, trend momentum charts, and custom entry alerts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
