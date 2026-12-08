@@ -260,7 +260,7 @@ export function RankedOverPage({
     >
       <h1>Matches-Based Over / Under</h1>
       <p>
-        Use gktrades.site · Recommended bot: <strong>Alpha Version bot</strong>
+        Use gktrades.site · Recommended bot: <strong>Gktrades Universal bot</strong>
       </p>
       <p>
         1,000 live ticks · Minimum frequency gap: 1 percentage point ·
@@ -307,7 +307,7 @@ export function RankedOverPage({
         <p id="prepare">
           {b
             ? Date.now() < x!.ready
-              ? `Set Alpha Version bot · ${Math.ceil((x!.ready - Date.now()) / 1000)} seconds`
+              ? `Set Gktrades Universal bot · ${Math.ceil((x!.ready - Date.now()) / 1000)} seconds`
               : `Wait for entry digit ${b.entry}`
             : ''}
         </p>
@@ -331,6 +331,7 @@ export function RankedOverPage({
             return (
               <div key={d} className={cls}>
                 <strong>{d}</strong>
+                <small>{liveDist.percent[d].toFixed(2)}%</small>
               </div>
             );
           })}
