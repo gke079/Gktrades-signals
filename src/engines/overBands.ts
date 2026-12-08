@@ -57,6 +57,48 @@ export function distribution(rows: TickRow[]): DigitDistribution {
   };
 }
 
+export type DigitMomentumDirection = 'up' | 'down' | 'flat';
+
+export interface DigitMomentumEntry {
+  digit: number;
+  direction: DigitMomentumDirection;
+  delta: number;
+}
+
+export function digitMomentum(rows: TickRow[]): DigitMomentumEntry[] {
+  const sample = rows.slice(-1000);
+  if (sample.length < 20) {
+    return Array.from({ length: 10 }, (_, digit) => ({
+      digit,
+      direction: 'flat' as const,
+      delta: 0,
+    }));
+  }
+
+  const recentSize = Math.max(10, Math.floor(sample.length * 0.25));
+  const recent = sample.slice(-recentSize);
+  const prior = sample.slice(0, -recentSize);
+
+  const recentCounts = Array<number>(10).fill(0);
+  const priorCounts = Array<number>(10).fill(0);
+
+  for (const r of recent) {
+    if (r.d >= 0 && r.d <= 9) recentCounts[r.d] += 1;
+  }
+  for (const r of prior) {
+    if (r.d >= 0 && r.d <= 9) priorCounts[r.d] += 1;
+  }
+
+  return Array.from({ length: 10 }, (_, digit) => {
+    const recentPct = (recentCounts[digit] / recent.length) * 100;
+    const priorPct = prior.length ? (priorCounts[digit] / prior.length) * 100 : recentPct;
+    const delta = recentPct - priorPct;
+    const direction: DigitMomentumDirection =
+      delta > 0.05 ? 'up' : delta < -0.05 ? 'down' : 'flat';
+    return { digit, direction, delta };
+  });
+}
+
 export function scanOverBandsLocal(
   rows: TickRow[],
   highSel: 'auto' | number,

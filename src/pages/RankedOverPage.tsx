@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { WorkspaceLayout } from '../components/WorkspaceLayout';
-import { distribution, TickRow } from '../engines/overBands';
+import { digitMomentum, distribution, TickRow } from '../engines/overBands';
 import { analyseRankedOver, RankedOverAnalysis } from '../engines/rankedOver';
 import { generateSimHistory, SIM_VOLATILITIES } from '../engines/volatilityFallback';
 
@@ -233,6 +233,7 @@ export function RankedOverPage({
   const x = activeRef.current ? marketsRef.current.get(activeRef.current) : undefined;
   const b: RankedOverAnalysis | null = x ? analyseRankedOver(x.rows) : null;
   const liveDist = x ? distribution(x.rows) : distribution([]);
+  const momentum = x ? digitMomentum(x.rows) : digitMomentum([]);
   const last = x?.rows[x.rows.length - 1];
   const cue =
     !!alarmRef.current &&
@@ -335,6 +336,38 @@ export function RankedOverPage({
               </div>
             );
           })}
+        </div>
+        <div className="digitMomentumSection" aria-label="Digit momentum">
+          <span className="fieldLabel">DIGIT MOMENTUM · RECENT 250 VS PRIOR 750 TICKS</span>
+          <div className="digitMomentumGrid">
+            {momentum.map((m) => {
+              const label =
+                m.direction === 'up'
+                  ? 'Increasing'
+                  : m.direction === 'down'
+                    ? 'Decreasing'
+                    : 'Steady';
+              const arrow =
+                m.direction === 'up' ? '▲' : m.direction === 'down' ? '▼' : '•';
+              const deltaText =
+                m.delta > 0
+                  ? `+${m.delta.toFixed(1)}%`
+                  : `${m.delta.toFixed(1)}%`;
+              return (
+                <div
+                  key={m.digit}
+                  className={`digitMomentumItem ${m.direction}`}
+                >
+                  <div className="digitMomentumTop">
+                    <strong>{m.digit}</strong>
+                    <span>{arrow}</span>
+                  </div>
+                  <div className="digitMomentumLabel">{label}</div>
+                  <small>{x ? deltaText : '—'}</small>
+                </div>
+              );
+            })}
+          </div>
         </div>
         <p id="quote" className="quote">
           {last ? `Live digit ${last.d} · ${last.q}` : ''}

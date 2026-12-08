@@ -1465,6 +1465,109 @@ html[data-theme="light"] .overTrail span {
   color: var(--muted);
 }
 
+.digitMomentumSection {
+  margin: 18px 0 14px;
+}
+
+.digitMomentumGrid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.digitMomentumItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 8px 4px;
+  border-radius: 9px;
+  background: #0b1222;
+  border: 1px solid #1e293b;
+  text-align: center;
+}
+
+.digitMomentumTop {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.digitMomentumTop strong {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.digitMomentumLabel {
+  font-size: clamp(9px, 1vw, 10.5px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.digitMomentumItem small {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.digitMomentumItem.up {
+  background: #0d2b24;
+  border-color: #22c55e66;
+}
+
+.digitMomentumItem.up .digitMomentumTop span,
+.digitMomentumItem.up .digitMomentumLabel {
+  color: #4ade80;
+}
+
+.digitMomentumItem.down {
+  background: #331018;
+  border-color: #ef444466;
+}
+
+.digitMomentumItem.down .digitMomentumTop span,
+.digitMomentumItem.down .digitMomentumLabel {
+  color: #f87171;
+}
+
+.digitMomentumItem.flat .digitMomentumTop span,
+.digitMomentumItem.flat .digitMomentumLabel {
+  color: #94a3b8;
+}
+
+html[data-theme="light"] .digitMomentumItem {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+html[data-theme="light"] .digitMomentumItem.up {
+  background: #ecfdf5;
+  border-color: #16a34a66;
+}
+
+html[data-theme="light"] .digitMomentumItem.up .digitMomentumTop span,
+html[data-theme="light"] .digitMomentumItem.up .digitMomentumLabel {
+  color: #059669;
+}
+
+html[data-theme="light"] .digitMomentumItem.down {
+  background: #fef2f2;
+  border-color: #ef444466;
+}
+
+html[data-theme="light"] .digitMomentumItem.down .digitMomentumTop span,
+html[data-theme="light"] .digitMomentumItem.down .digitMomentumLabel {
+  color: #dc2626;
+}
+
+html[data-theme="light"] .digitMomentumItem.flat .digitMomentumTop span,
+html[data-theme="light"] .digitMomentumItem.flat .digitMomentumLabel {
+  color: #64748b;
+}
+
 /* Only Ups/Downs, Rise/Fall, High/Low, Reset pages */
 .onlyAgreement label,
 .botConfirmation label {
@@ -1924,6 +2027,9 @@ html[data-theme="light"] .supportDialog textarea {
     margin: 6px 0 12px;
   }
   .overCursorTen {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .digitMomentumGrid {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
   .premiumTabs {
