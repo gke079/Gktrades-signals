@@ -108,6 +108,8 @@ export function HomePage({ onNavigate, theme, onToggleTheme }: HomePageProps) {
         <i />
         <span>REVERSAL ENTRIES</span>
         <i />
+        <span>ONLY UP</span>
+        <i />
         <span>ONLY UPS / DOWNS</span>
         <i />
         <span>RISE / FALL</span>

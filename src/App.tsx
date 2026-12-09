@@ -3,6 +3,7 @@ import { CandleToolPage } from './pages/CandleToolPage';
 import { EvenOddPage } from './pages/EvenOddPage';
 import { HomePage } from './pages/HomePage';
 import { MatchesPage } from './pages/MatchesPage';
+import { OnlyUpPage } from './pages/OnlyUpPage';
 import { OverBandsPage } from './pages/OverBandsPage';
 import { RankedOverPage } from './pages/RankedOverPage';
 
@@ -12,6 +13,7 @@ const ROUTE_TITLES: Record<string, string> = {
   '/over': 'Gktrades Over | Premium Setups',
   '/even-odd': 'Gktrades · Even / Odd',
   '/reversal': 'Gktrades Over | Premium Setups',
+  '/only-up': 'Gktrades · Only Up (1m MACD)',
   '/only': 'Gktrades · Only Ups / Only Downs',
   '/rise-fall': 'Gktrades · Rise / Fall',
   '/high-low': 'Gktrades · High / Low Tick',
@@ -102,6 +104,14 @@ export default function App() {
       return (
         <OverBandsPage
           tool="reversal"
+          onNavigate={navigate}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+        />
+      );
+    case '/only-up':
+      return (
+        <OnlyUpPage
           onNavigate={navigate}
           theme={theme}
           onToggleTheme={toggleTheme}

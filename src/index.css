@@ -699,6 +699,43 @@ html[data-theme="light"] .premiumTabs a.active {
   border-color: #3b82f6;
 }
 
+.premiumTabs a.tabGreen {
+  background: #0d2b24;
+  color: #4ade80;
+  border-color: #22c55e;
+  box-shadow: 0 0 10px #22c55e22;
+}
+
+.premiumTabs a.tabGreen:hover {
+  background: #143d32;
+  color: #86efac;
+  border-color: #4ade80;
+}
+
+.premiumTabs a.tabGreen.active {
+  background: #15803d;
+  color: #ffffff;
+  border-color: #4ade80;
+  box-shadow: 0 0 14px #22c55e55;
+}
+
+html[data-theme="light"] .premiumTabs a.tabGreen {
+  background: #ecfdf5;
+  color: #059669;
+  border-color: #16a34a;
+}
+
+html[data-theme="light"] .premiumTabs a.tabGreen:hover {
+  background: #d1fae5;
+  color: #047857;
+}
+
+html[data-theme="light"] .premiumTabs a.tabGreen.active {
+  background: #16a34a;
+  color: #ffffff;
+  border-color: #15803d;
+}
+
 .premiumTabs::after {
   content: "ANALYSIS WORKSPACE";
   font-size: 9px;
@@ -2174,4 +2211,261 @@ html[data-theme="light"] .supportDialog textarea {
   .headerTag {
     display: none;
   }
+}
+
+/* =========================================================
+   ONLY UP · ADVANCED TRADING VIEW + MACD
+   ========================================================= */
+.onlyUpControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.onlyUpControls select {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #0b1222;
+  color: var(--text);
+  font-size: 13px;
+}
+
+html[data-theme="light"] .onlyUpControls select {
+  background: #ffffff;
+}
+
+.onlyUpSignalCard {
+  margin: 18px 0 22px;
+}
+
+.onlyUpHeaderRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.onlyUpHeaderRow h2 {
+  margin: 4px 0 0;
+  font-size: 22px;
+}
+
+.onlyUpStatGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.onlyUpStatBox {
+  padding: 10px 14px;
+  border: 1px solid #1e3a6d;
+  border-radius: 10px;
+  background: #0b1222;
+  min-width: 140px;
+}
+
+html[data-theme="light"] .onlyUpStatBox {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.onlyUpStatBox span {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: var(--muted);
+}
+
+.onlyUpStatBox strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+}
+
+.onlyUpStatOk {
+  color: #4ade80;
+}
+
+.onlyUpStatNeutral {
+  color: var(--muted);
+}
+
+.onlyUpStatHot {
+  color: #4ade80;
+}
+
+html[data-theme="light"] .onlyUpStatOk,
+html[data-theme="light"] .onlyUpStatHot {
+  color: #059669;
+}
+
+.onlyUpMarketItem {
+  padding: 0;
+}
+
+.onlyUpMarketItem.selected {
+  border-color: #22c55e;
+  box-shadow: 0 0 12px #22c55e33;
+}
+
+.onlyUpTileBtn {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 16px;
+  color: inherit;
+}
+
+.tvChartShell {
+  border: 1px solid #1e2d42;
+  border-radius: 12px;
+  background: #080f1e;
+  padding: 14px;
+  margin-top: 12px;
+}
+
+html[data-theme="light"] .tvChartShell {
+  background: #0f172a;
+  color: #f0f0f5;
+}
+
+.tvChartHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.tvTitleGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tvTitleGroup strong {
+  font-size: 14px;
+  color: #f8fafc;
+}
+
+.tvBadge {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #17253d;
+  color: #93c5fd;
+  font-weight: 700;
+}
+
+.tvStatePill {
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-weight: 800;
+}
+
+.tvStatePill.ok {
+  background: #0d2b24;
+  border: 1px solid #22c55e;
+  color: #4ade80;
+}
+
+.tvStatePill.wait {
+  background: #1e293b;
+  color: #cbd5e1;
+}
+
+.tvToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.tvToolbar button {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid #263248;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tvToolbar button:hover {
+  border-color: #3b82f6;
+}
+
+.tvTimerBadge {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: #122240;
+  border: 1px solid #3b82f666;
+  color: #93c5fd;
+  font-variant-numeric: tabular-nums;
+}
+
+.tvTimerBadge.hot {
+  background: #0d2b24;
+  border-color: #22c55e;
+  color: #4ade80;
+}
+
+.tvReadoutRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: #94a3b8;
+  margin-bottom: 8px;
+}
+
+.tvReadoutRow b {
+  color: #e2e8f0;
+}
+
+.tvCanvas {
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+
+.tvEmptyText {
+  font-size: 13px;
+  color: #94a3b8;
+  padding: 24px 0;
+  text-align: center;
+}
+
+.tvLegendRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 10px;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.tvLegendRow span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tvLegendRow i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
 }

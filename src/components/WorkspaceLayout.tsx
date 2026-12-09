@@ -25,11 +25,12 @@ interface WorkspaceLayoutProps {
   children: ReactNode;
 }
 
-const TABS = [
+const TABS: Array<{ path: string; label: string; highlight?: 'green' }> = [
   { path: '/ranked-over', label: 'Matches-Based Over / Under' },
   { path: '/over', label: 'Over / Under' },
   { path: '/even-odd', label: 'Even / Odd' },
   { path: '/reversal', label: 'Reversal Entries' },
+  { path: '/only-up', label: 'Only Up', highlight: 'green' },
   { path: '/only', label: 'Only Ups / Downs' },
   { path: '/rise-fall', label: 'Rise / Fall' },
   { path: '/high-low', label: 'High / Low Tick' },
@@ -197,11 +198,17 @@ export function WorkspaceLayout({
       <nav className="premiumTabs" aria-label="Analysis tools">
         {TABS.map((tab) => {
           const isActive = currentPath === tab.path;
+          const cls = [
+            tab.highlight === 'green' ? 'tabGreen' : '',
+            isActive ? 'active' : '',
+          ]
+            .filter(Boolean)
+            .join(' ');
           return (
             <a
               key={tab.path}
               href={tab.path}
-              className={isActive ? 'active' : undefined}
+              className={cls || undefined}
               aria-current={isActive ? 'page' : undefined}
               onClick={(e) => {
                 e.preventDefault();

@@ -680,53 +680,6 @@ export function EvenOddPage({
           </div>
         </div>
 
-        <div className="evenOddRules" aria-label={`${sideLabel} signal conditions`}>
-          <div className={`evenOddRuleItem ${a?.greenOk ? 'pass' : 'fail'}`}>
-            <span>Green Bar ({sideLabel} ≥ 11%)</span>
-            <strong>
-              {a && a.greenDigit !== null
-                ? `Digit ${a.greenDigit} · ${a.greenPct.toFixed(2)}%`
-                : '—'}
-            </strong>
-          </div>
-          <div className={`evenOddRuleItem ${a?.blueOk ? 'pass' : 'fail'}`}>
-            <span>
-              Blue Bar ({a?.blueStrength === 'strong' ? 'Strong ≥10.5%' : a?.blueStrength === 'weak' ? 'Weak <10.5%' : '—'})
-            </span>
-            <strong>
-              {a && a.blueDigit !== null
-                ? `Digit ${a.blueDigit} (${a.blueSameSide ? sideLabel : `${oppositeLabel} ≤10.5%`}) · ${a.bluePct.toFixed(2)}%`
-                : '—'}
-            </strong>
-          </div>
-          <div className={`evenOddRuleItem ${a?.supportOk ? 'pass' : 'fail'}`}>
-            <span>Support {sideLabel} Digits (2+ at ≥10%)</span>
-            <strong>
-              {a
-                ? `${a.supportDigits.length} (${a.supportDigits.length ? a.supportDigits.join(', ') : 'none'})`
-                : '—'}
-            </strong>
-          </div>
-          <div className={`evenOddRuleItem ${a?.enemyOk ? 'pass' : a?.status === 'watch' ? 'warn' : 'fail'}`}>
-            <span>Enemy {oppositeLabel} Digits (&lt; 10.5%)</span>
-            <strong>
-              {a
-                ? a.enemyOk
-                  ? `Clear · Max ${a.maxEnemyPct.toFixed(2)}%`
-                  : `Watch: ${a.enemyHighDigits.join(', ')} (Max ${a.maxEnemyPct.toFixed(2)}%)`
-                : '—'}
-            </strong>
-          </div>
-          <div className={`evenOddRuleItem ${a?.redOk ? 'pass' : 'fail'}`}>
-            <span>Red Entry Bar ({oppositeLabel} &lt; 10%)</span>
-            <strong>
-              {a && a.redDigit !== null
-                ? `Digit ${a.redDigit} · ${a.redPct.toFixed(2)}%`
-                : '—'}
-            </strong>
-          </div>
-        </div>
-
         <p className="botRecommendation">
           <a href="https://gktrades.site" target="_blank" rel="noopener noreferrer">
             Use gktrades.site ↗
