@@ -1039,6 +1039,18 @@ html[data-theme="light"] .validityCard.invalid b {
   color: #dc2626;
 }
 
+.validityCard.watch {
+  border-color: #eab308;
+}
+
+.validityCard.watch b {
+  color: #fde047;
+}
+
+html[data-theme="light"] .validityCard.watch b {
+  color: #a16207;
+}
+
 .validityCard small {
   font-size: 10px;
   color: #94a3b8;
@@ -1234,6 +1246,18 @@ html[data-theme="light"] .invalidSetup,
 html[data-theme="light"] #command.stopCommand {
   background: #fef2f2;
   color: #dc2626;
+}
+
+.bandCommand.watchSetup {
+  border-color: #eab308;
+  background: #2f240b;
+  color: #fde047;
+}
+
+html[data-theme="light"] .bandCommand.watchSetup {
+  background: #fefce8;
+  color: #a16207;
+  border-color: #eab308;
 }
 
 .botRecommendation {
@@ -1474,6 +1498,114 @@ html[data-theme="light"] .overTrail span {
   grid-template-columns: repeat(10, minmax(0, 1fr));
   gap: 8px;
   margin-top: 10px;
+}
+
+.digitMomentumGrid.digitMomentumFive {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.evenOddMetaRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.evenOddBadge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+}
+
+.evenOddBadge.ready {
+  background: #0d2b24;
+  border: 1px solid #22c55e;
+  color: #4ade80;
+}
+
+.evenOddBadge.watch {
+  background: #2f240b;
+  border: 1px solid #eab308;
+  color: #fde047;
+}
+
+html[data-theme="light"] .evenOddBadge.ready {
+  background: #ecfdf5;
+  color: #059669;
+}
+
+html[data-theme="light"] .evenOddBadge.watch {
+  background: #fefce8;
+  color: #a16207;
+}
+
+.evenOddRules {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  margin: 12px 0 16px;
+}
+
+.evenOddRuleItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #1e293b;
+  background: #0b1222;
+  font-size: 12px;
+}
+
+.evenOddRuleItem span {
+  color: var(--muted);
+}
+
+.evenOddRuleItem strong {
+  font-size: 12px;
+  text-align: right;
+}
+
+.evenOddRuleItem.pass {
+  border-color: #22c55e55;
+}
+
+.evenOddRuleItem.pass strong {
+  color: #4ade80;
+}
+
+.evenOddRuleItem.warn {
+  border-color: #eab30866;
+}
+
+.evenOddRuleItem.warn strong {
+  color: #fde047;
+}
+
+.evenOddRuleItem.fail strong {
+  color: #94a3b8;
+}
+
+html[data-theme="light"] .evenOddRuleItem {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+html[data-theme="light"] .evenOddRuleItem.pass strong {
+  color: #059669;
+}
+
+html[data-theme="light"] .evenOddRuleItem.warn strong {
+  color: #a16207;
+}
+
+html[data-theme="light"] .evenOddRuleItem.fail strong {
+  color: #475569;
 }
 
 .digitMomentumItem {

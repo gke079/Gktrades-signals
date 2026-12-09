@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { CandleToolPage } from './pages/CandleToolPage';
+import { EvenOddPage } from './pages/EvenOddPage';
 import { HomePage } from './pages/HomePage';
 import { MatchesPage } from './pages/MatchesPage';
 import { OverBandsPage } from './pages/OverBandsPage';
@@ -9,6 +10,7 @@ const ROUTE_TITLES: Record<string, string> = {
   '/': 'Welcome to gktrades.site · Free Analysis',
   '/ranked-over': 'Gktrades Over | Premium Setups',
   '/over': 'Gktrades Over | Premium Setups',
+  '/even-odd': 'Gktrades · Even / Odd',
   '/reversal': 'Gktrades Over | Premium Setups',
   '/only': 'Gktrades · Only Ups / Only Downs',
   '/rise-fall': 'Gktrades · Rise / Fall',
@@ -83,6 +85,14 @@ export default function App() {
       return (
         <OverBandsPage
           tool="over"
+          onNavigate={navigate}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+        />
+      );
+    case '/even-odd':
+      return (
+        <EvenOddPage
           onNavigate={navigate}
           theme={theme}
           onToggleTheme={toggleTheme}

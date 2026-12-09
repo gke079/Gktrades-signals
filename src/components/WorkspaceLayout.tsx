@@ -28,6 +28,7 @@ interface WorkspaceLayoutProps {
 const TABS = [
   { path: '/ranked-over', label: 'Matches-Based Over / Under' },
   { path: '/over', label: 'Over / Under' },
+  { path: '/even-odd', label: 'Even / Odd' },
   { path: '/reversal', label: 'Reversal Entries' },
   { path: '/only', label: 'Only Ups / Downs' },
   { path: '/rise-fall', label: 'Rise / Fall' },

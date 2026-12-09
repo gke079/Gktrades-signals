@@ -43,6 +43,12 @@ export function generateSimHistory(spec: SimMarketSpec, count = 2000): TickRow[]
     } else if (biasOffset === 2) {
       if (Math.random() < 0.14) d = 1;
       else if (Math.random() < 0.1) d = 3;
+    } else if (biasOffset === 3) {
+      if (d % 2 !== 0 && Math.random() < 0.22) d = [0, 2, 4, 6, 8][Math.floor(Math.random() * 5)];
+      if (Math.random() < 0.03) d = 6;
+    } else if (biasOffset === 4) {
+      if (d % 2 === 0 && Math.random() < 0.22) d = [1, 3, 5, 7, 9][Math.floor(Math.random() * 5)];
+      if (Math.random() < 0.03) d = 7;
     }
     const fixedQ = q.slice(0, -1) + String(d);
     rows.push({

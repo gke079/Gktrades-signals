@@ -104,6 +104,8 @@ export function HomePage({ onNavigate, theme, onToggleTheme }: HomePageProps) {
       <div className="adRibbon" aria-label="Available free tools">
         <span>OVER / UNDER</span>
         <i />
+        <span>EVEN / ODD</span>
+        <i />
         <span>REVERSAL ENTRIES</span>
         <i />
         <span>ONLY UPS / DOWNS</span>
